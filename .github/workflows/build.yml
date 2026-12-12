@@ -1,0 +1,139 @@
+name: build
+run-name: build-${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: build id
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ inputs.id }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Prepare
+        uses: actions/checkout@v4
+      - name: Check files
+        id: chk
+        env:
+          BID: ${{ inputs.id }}
+        run: |
+          set -e
+          echo "$BID" | grep -Eq '^[0-9a-f]{16}$'
+          mkdir -p out
+          python3 - <<'PY'
+          import os,re,sys
+          bid=os.environ["BID"]
+          root="builds/"+bid
+          ok=re.compile(r"^app/src/main/(AndroidManifest\.xml|(java|kotlin)/[A-Za-z0-9_/]+\.(kt|java)|res/[A-Za-z0-9_\-/]+\.(xml|png)|assets/[A-Za-z0-9_\-/\.]+)$")
+          bad=re.compile(r"(AIza[0-9A-Za-z_\-]{20}|sk-[A-Za-z0-9]{20}|gsk_[A-Za-z0-9]{20}|sb_secret|service_role|ghp_[A-Za-z0-9]{20}|github_pat_|-----BEGIN)")
+          n=0;total=0
+          for d,_,fs in os.walk(root):
+              for f in fs:
+                  p=os.path.join(d,f); rel=os.path.relpath(p,root).replace(os.sep,"/")
+                  if not ok.match(rel): print("blocked file",rel); sys.exit(1)
+                  data=open(p,"rb").read(); n+=1; total+=len(data)
+                  if not rel.endswith(".png") and bad.search(data.decode("utf8","ignore")): print("blocked content in",rel); sys.exit(1)
+          if n==0 or n>60 or total>1500000: print("bad size"); sys.exit(1)
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile
+        env:
+          BID: ${{ inputs.id }}
+        run: |
+          set +e
+          P=$RUNNER_TEMP/proj
+          rm -rf $P; mkdir -p $P/app
+          cp -r builds/$BID/app/src $P/app/src
+          PKG=$(grep -rhoE '^package [A-Za-z0-9_.]+' $P/app/src/main/java $P/app/src/main/kotlin 2>/dev/null | head -1 | sed 's/package //')
+          [ -z "$PKG" ] && PKG=com.novaapp.made
+          cat > $P/settings.gradle.kts <<EOF
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "made"
+          include(":app")
+          EOF
+          cat > $P/build.gradle.kts <<EOF
+          plugins {
+            id("com.android.application") version "8.5.2" apply false
+            id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+          }
+          EOF
+          cat > $P/gradle.properties <<EOF
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx3g
+          kotlin.code.style=official
+          EOF
+          cat > $P/app/build.gradle.kts <<EOF
+          plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+          android {
+            namespace = "$PKG"
+            compileSdk = 34
+            defaultConfig { applicationId = "$PKG"; minSdk = 24; targetSdk = 34; versionCode = 1; versionName = "1.0" }
+            buildTypes { getByName("debug") { isMinifyEnabled = false } }
+            compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+            kotlinOptions { jvmTarget = "17" }
+          }
+          dependencies {
+            implementation("androidx.core:core-ktx:1.13.1")
+            implementation("androidx.appcompat:appcompat:1.7.0")
+            implementation("com.google.android.material:material:1.12.0")
+            implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+          }
+          EOF
+          sed -i 's/^          //' $P/settings.gradle.kts $P/build.gradle.kts $P/gradle.properties $P/app/build.gradle.kts
+          sed -i -E 's/ package="[^"]*"//' $P/app/src/main/AndroidManifest.xml
+          yes | sdkmanager --licenses > /dev/null 2>&1
+          cd $P && gradle assembleDebug --no-daemon --console=plain > $GITHUB_WORKSPACE/out/$BID.full 2>&1
+          RC=$?
+          cd $GITHUB_WORKSPACE
+          if [ $RC -ne 0 ]; then
+            { grep -E "^e: |error:|^> |What went wrong|Execution failed|AAPT|Unresolved|Resolution" out/$BID.full | head -60; } > out/$BID.log
+            [ -s out/$BID.log ] || tail -40 out/$BID.full > out/$BID.log
+            echo "fail" > out/$BID.state
+          else
+            cp $P/app/build/outputs/apk/debug/app-debug.apk out/$BID.apk
+            echo "ok" > out/$BID.state
+          fi
+          rm -f out/$BID.full
+          exit 0
+      - name: Package
+        env:
+          BID: ${{ inputs.id }}
+        run: |
+          if [ -f out/$BID.apk ]; then ls -l out/$BID.apk; fi
+      - name: Sign
+        env:
+          BID: ${{ inputs.id }}
+        run: |
+          if [ -f out/$BID.apk ]; then
+            AS=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort | tail -1)
+            $AS verify out/$BID.apk && echo signed
+          fi
+      - name: Clean
+        if: always()
+        env:
+          BID: ${{ inputs.id }}
+        run: |
+          git config user.name "build"
+          git config user.email "build@users.noreply.github.com"
+          git rm -r -q --ignore-unmatch builds/$BID
+          find out -type f -mmin +120 -delete 2>/dev/null || true
+          git add -A out
+          git commit -q -m "done $BID" || true
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 3; done
+      - name: Finish
+        env:
+          BID: ${{ inputs.id }}
+        run: |
+          test "$(cat out/$BID.state 2>/dev/null)" = "ok"
