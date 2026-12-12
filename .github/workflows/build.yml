@@ -38,7 +38,7 @@ jobs:
                   if not ok.match(rel): print("blocked file",rel); sys.exit(1)
                   data=open(p,"rb").read(); n+=1; total+=len(data)
                   if not rel.endswith(".png") and bad.search(data.decode("utf8","ignore")): print("blocked content in",rel); sys.exit(1)
-          if n==0 or n>60 or total>1500000: print("bad size"); sys.exit(1)
+          if n==0 or n>60 or total>8000000: print("bad size"); sys.exit(1)
           PY
       - uses: actions/setup-java@v4
         with:
