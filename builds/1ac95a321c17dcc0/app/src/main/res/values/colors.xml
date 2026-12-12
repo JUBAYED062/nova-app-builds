@@ -1,0 +1,17 @@
+<resources>
+    <color name="bg_dark">#0D0E1A</color>
+    <color name="card_bg">#1A1C2E</color>
+    <color name="card_stroke">#2D325A</color>
+    <color name="nav_bg">#121422</color>
+    <color name="purple_primary">#7C3AED</color>
+    <color name="purple_dark">#5B21B6</color>
+    <color name="purple_light">#A78BFA</color>
+    <color name="cyan_accent">#06B6D4</color>
+    <color name="blue_accent">#3B82F6</color>
+    <color name="pink_accent">#EC4899</color>
+    <color name="emerald_accent">#10B981</color>
+    <color name="amber_accent">#F59E0B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="danger">#EF4444</color>
+</resources>
