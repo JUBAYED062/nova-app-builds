@@ -1,0 +1,12 @@
+<resources>
+    <color name="primaryColor">#00796B</color>
+    <color name="primaryDarkColor">#004D40</color>
+    <color name="accentColor">#FF8F00</color>
+    <color name="backgroundColor">#F5F7FA</color>
+    <color name="cardBackgroundColor">#FFFFFF</color>
+    <color name="textColorPrimary">#212121</color>
+    <color name="textColorSecondary">#757575</color>
+    <color name="white">#FFFFFF</color>
+    <color name="red">#E53935</color>
+    <color name="rippleColor">#3300796B</color>
+</resources>
