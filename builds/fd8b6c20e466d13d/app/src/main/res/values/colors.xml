@@ -1,0 +1,8 @@
+<resources>
+    <color name="bg_dark">#121212</color>
+    <color name="accent_green">#00E676</color>
+    <color name="accent_blue">#00B0FF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray_panel">#242424</color>
+    <color name="gray_text">#AAAAAA</color>
+</resources>
