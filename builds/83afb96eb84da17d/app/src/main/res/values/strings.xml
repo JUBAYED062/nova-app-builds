@@ -1,0 +1,15 @@
+<resources>
+    <string name="title_counter">গণনা যন্ত্র (Counter)</string>
+    <string name="btn_increment">বৃদ্ধি করুন (+)</string>
+    <string name="btn_decrement">হ্রাস করুন (-)</string>
+    <string name="btn_reset">রিসেট</string>
+    <string name="label_step">পদক্ষেপ সাইজ: </string>
+    <string name="label_max">সর্বোচ্চ মান: </string>
+    <string name="btn_settings">সেটিংস</string>
+    <string name="dialog_settings_title">কাউন্টার সেটিংস</string>
+    <string name="dialog_save">সংরক্ষণ করুন</string>
+    <string name="dialog_cancel">বাতিল</string>
+    <string name="toast_reset">কাউন্টার রিসেট করা হয়েছে</string>
+    <string name="hint_step">পদক্ষেপ (যেমন: ১)</string>
+    <string name="hint_max">সর্বোচ্চ (ঐচ্ছিক)</string>
+</resources>
