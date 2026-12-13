@@ -1,0 +1,12 @@
+<resources>
+    <color name="brand_primary">#6C5CE7</color>
+    <color name="brand_dark">#4834D4</color>
+    <color name="brand_accent">#00CEC9</color>
+    <color name="bg_dark">#0F111A</color>
+    <color name="card_bg">#1A1D2E</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_muted">#A0A5BA</color>
+    <color name="user_bubble">#2E3352</color>
+    <color name="ai_bubble">#4834D4</color>
+    <color name="green_status">#00B894</color>
+</resources>
