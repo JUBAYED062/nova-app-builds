@@ -1,0 +1,9 @@
+<resources>
+    <string name="quiz_title">Généralités Quiz</string>
+    <string name="start_quiz">Commencer le Quiz</string>
+    <string name="play_again">Rejouer</string>
+    <string name="quiz_complete">Quiz Terminé !</string>
+    <string name="your_score">Votre Score :</string>
+    <string name="best_score">Meilleur Score :</string>
+    <string name="next_question">Suivant</string>
+</resources>
