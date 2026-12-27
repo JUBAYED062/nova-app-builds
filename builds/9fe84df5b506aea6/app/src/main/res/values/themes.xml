@@ -1,8 +1,0 @@
-<resources>
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/chocolate_primary</item>
-        <item name="colorPrimaryDark">@color/chocolate_dark</item>
-        <item name="colorAccent">@color/chocolate_accent</item>
-        <item name="android:windowBackground">@color/chocolate_background</item>
-    </style>
-</resources>
