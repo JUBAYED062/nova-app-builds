@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/zx_black"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/zx_dark_grey"
+        android:padding="12dp"
+        android:text="ডলফিন ব্রাউজার মোড - zxfire.com"
+        android:textColor="@color/zx_orange"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <WebView
+        android:id="@+id/dolphinWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>

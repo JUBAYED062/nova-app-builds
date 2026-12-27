@@ -1,0 +1,65 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/zx_black"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ইউজার প্রোফাইল"
+        android:textColor="@color/zx_red"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Local Storage &amp; Gaming Identity"
+        android:textColor="@color/zx_gray_text"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/etUserName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_card"
+        android:hint="নাম দিন"
+        android:padding="12dp"
+        android:textColor="@color/zx_white"
+        android:textColorHint="@color/zx_gray_text" />
+
+    <EditText
+        android:id="@+id/etUserRank"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_card"
+        android:hint="র্যাঙ্ক দিন"
+        android:padding="12dp"
+        android:textColor="@color/zx_white"
+        android:textColorHint="@color/zx_gray_text" />
+
+    <Button
+        android:id="@+id/btnSaveUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="@color/zx_red"
+        android:text="প্রোফাইল সেভ করুন"
+        android:textColor="@color/zx_white" />
+
+    <TextView
+        android:id="@+id/tvSavedInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
+        android:padding="16dp"
+        android:text="Loading..."
+        android:textColor="@color/zx_white"
+        android:textSize="14sp" />
+
+</LinearLayout>
