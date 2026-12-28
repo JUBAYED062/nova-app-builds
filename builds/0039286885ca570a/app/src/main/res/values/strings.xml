@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <string name="btn_products">প্রোডাক্ট দেখুন</string>
+    <string name="btn_chat">চ্যাট</string>
+    <string name="add_product">প্রোডাক্ট যোগ করুন</string>
+    <string name="product_name_hint">প্রোডাক্টের নাম</string>
+    <string name="product_desc_hint">বর্ণনা</string>
+    <string name="dialog_add_product_title">প্রোডাক্ট যোগ করুন</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="send">পাঠান</string>
+    <string name="hint_type_message">বার্তা লিখুন</string>
+    <string name="no_products">কোনো প্রোডাক্ট নেই</string>
+    <string name="no_messages">কোনো বার্তা নেই</string>
+</resources>
