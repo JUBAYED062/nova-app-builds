@@ -1,0 +1,13 @@
+<resources>
+    <color name="primary">#FF2D55</color>
+    <color name="primary_dark">#D91A3E</color>
+    <color name="accent">#FF2D55</color>
+    <color name="background">#F8F9FA</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#222222</color>
+    <color name="text_secondary">#777777</color>
+    <color name="bubble_me">#FF2D55</color>
+    <color name="bubble_other">#E9ECEF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="online_green">#2ECC71</color>
+</resources>
