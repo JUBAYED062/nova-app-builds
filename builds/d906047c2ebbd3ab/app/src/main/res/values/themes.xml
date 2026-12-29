@@ -1,8 +1,0 @@
-<resources>
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/whatsapp_green</item>
-        <item name="colorPrimaryDark">@color/whatsapp_dark_green</item>
-        <item name="colorAccent">@color/whatsapp_teal</item>
-        <item name="android:statusBarColor">@color/whatsapp_dark_green</item>
-    </style>
-</resources>
