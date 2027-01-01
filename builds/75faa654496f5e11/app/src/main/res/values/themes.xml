@@ -1,9 +1,0 @@
-<resources>
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:statusBarColor">#0A0E17</item>
-        <item name="android:navigationBarColor">#0A0E17</item>
-        <item name="colorPrimary">#00E5FF</item>
-        <item name="colorSecondary">#FF0055</item>
-    </style>
-</resources>
