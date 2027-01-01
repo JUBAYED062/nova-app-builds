@@ -1,0 +1,7 @@
+<resources>
+    <color name="bg_dark">#0A0E17</color>
+    <color name="cyan_neon">#00E5FF</color>
+    <color name="pink_neon">#FF0055</color>
+    <color name="white">#FFFFFF</color>
+    <color name="card_bg">#B3101A29</color>
+</resources>
