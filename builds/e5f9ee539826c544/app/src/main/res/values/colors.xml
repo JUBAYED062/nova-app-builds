@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg_dark">#050B14</color>
+    <color name="forest_green">#0B1B15</color>
+    <color name="road_wet">#10151D</color>
+    <color name="neon_blue">#00E5FF</color>
+    <color name="taillight_red">#FF1744</color>
+    <color name="car_silver">#CFD8DC</color>
+    <color name="text_white">#FFFFFF</color>
+</resources>
