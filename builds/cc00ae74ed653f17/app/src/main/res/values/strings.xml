@@ -1,7 +1,0 @@
-<resources>
-    <string name="title_engine">ইঞ্জিন স্টার্ট হচ্ছে…</string>
-    <string name="title_ready">হাইগ্রাফিক্স রিয়েলিস্টিক কার সিমুলেটর</string>
-    <string name="btn_drive">ড্রাইভ শুরু করুন</string>
-    <string name="speed_unit">কিমি/ঘণ্টা</string>
-    <string name="gear_label">গিয়ার: R-N-1-2-3-4-5-6</string>
-</resources>
